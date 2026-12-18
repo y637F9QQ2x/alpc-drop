@@ -1,0 +1,40 @@
+{
+  "name": "alpc-drop",
+  "version": "1.0.0",
+  "command_name": "alpc-drop",
+  "extension_author": "Kazuma Matsumoto",
+  "original_author": "Kazuma Matsumoto",
+  "repo_url": "https://github.com/y637F9QQ2x/alpc-drop",
+  "help": "Local file read/write via anonymous ALPC port section view mapping, bypassing minifilter IRP monitoring and ETW-TI events.",
+  "long_help": "Local file read/write through the ALPC subsystem's internal kernel mapping path.\n\nModes:\n  0 = read   - Read file contents via ALPC section view (zero IRP_MJ_READ)\n  1 = write  - Write data to file via ALPC section view flush (paging I/O only)\n  2 = download - Same as read with filename header for C2 download parsing\n\nArguments:\n  mode  (short)  - Operation mode: 0, 1, or 2\n  path  (string) - Target file path (DOS path, e.g. C:\\Windows\\file.txt)\n  data  (file)   - Payload data for write mode only (omit for read/download)\n\nExamples:\n  alpc-drop 0 C:\\Users\\target\\Desktop\\secrets.txt\n  alpc-drop 1 C:\\Users\\target\\AppData\\Local\\Temp\\payload.bin /path/to/local/file\n  alpc-drop 2 C:\\Users\\target\\Documents\\report.pdf\n\nOutput:\n  Read/Download: raw file contents via beacon output, status line 'R <bytes>'\n  Write: status line 'W <bytes>' on success\n\nx64 only.",
+  "entrypoint": "go",
+  "depends_on": "coff-loader",
+  "init": "",
+  "files": [
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "path": "alpc-drop.x64.o"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "mode",
+      "desc": "Operation mode: 0=read, 1=write, 2=download",
+      "type": "short",
+      "optional": false
+    },
+    {
+      "name": "path",
+      "desc": "Target file path (DOS path, e.g. C:\\Windows\\file.txt)",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "data",
+      "desc": "Payload data to write (write mode only)",
+      "type": "file",
+      "optional": true
+    }
+  ]
+}
